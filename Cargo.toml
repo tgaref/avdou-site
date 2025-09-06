@@ -1,0 +1,11 @@
+[package]
+name = "avdou-site"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+serde_yaml = "0.9"      # YAML front matter
+anyhow = "1.0"
+globber = "0.1"
+serde = { version = "1.0", features = ["derive"] }
+avdou = {path = "/home/tgaref/programming/rust/avdou"}
