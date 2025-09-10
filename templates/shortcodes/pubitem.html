@@ -1,0 +1,16 @@
+<div class="box">
+  {{ authors }},
+  {{ title }},
+  {% if journal %} <em>{{ journal }}</em>, {% endif %}
+  {% if vol and number %} <strong>{{ vol }}</strong> ({{ number }}), 
+  {% elif vol %}
+  <strong> {{ vol }} </strong>, 
+  {% elif number %}
+  {{ number }}, 
+  {% endif %}
+  {% if conf %} <em> {{ conf }} </em>, {% endif %}
+  {% if place %} {{ place }}, {% endif %}
+  {% if pages %} {{ pages }}, {% endif %}
+  {% if year %} {{ year }}.{% endif %}
+  {% if url %} <a href="{{ url }}"><i id=icon class="fa fa-download"></i></a> {% endif %}
+</div>

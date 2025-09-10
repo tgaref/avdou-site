@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block head %}
+{% endblock head %}
+
+{% block content %}
+<div class="block">
+<span class="page-title">
+{{ title }}
+</span>
+<hr>
+</div>
+<div class="block">
+  <div class="content">
+    {{ content | safe }}
+  </div>
+</div>
+{% endblock content %}

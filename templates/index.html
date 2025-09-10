@@ -1,33 +1,54 @@
-<html>
-<head>
-  <!-- KaTeX CSS -->
-  <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+{% extends "base.html" %}
 
-  <!-- KaTeX JS + auto-render extension -->
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
-          onload="renderMathInElement(document.body, {
-              delimiters: [
-                {left: '$$', right: '$$', display: true},
-                {left: '$', right: '$', display: false},
-                {left: '\\(', right: '\\)', display: false},
-                {left: '\\[', right: '\\]', display: true}
-              ]
-              });"></script>
+{% block content %}
+<div class="block">
+<h1 class="subtitle is-3"> {{ title }} </h1>
+<hr>
+</div>
 
-  <!-- MathJax -->
-  <script type="text/javascript" async
-          src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
-  </script>
+<div class="columns">
+  <div class="column is-one-quarter">
+    <div class="avatar">
+      <img src="/content/static/Theo-Garefalakis.jpg"	    
+	   style="object-fit:contain;
+		  width:400px;
+		  height:330px"/>
+    </div>
+  </div>
+  <div class="column">
+    I am a professor at the <a href="http://math.uoc.gr/el/">Department of Mathematics and Applied Mathematics</a> of the <a href="http://www.uoc.gr/">University of Crete</a>. My research interests include theoretical and algorithmic aspects of finite fields, cryptography, coding theory and combinatorics. Here is a <a href="assets/bio-english.pdf">short CV</a>.
+    <br> <br>
+    <p class="section-title has-text-weight-medium"> Contact Details </p>
+    <table>
+      <tr><td><span class="section-subtitle">Email:&nbsp;</span></th>
+	<td><a href="mailto:tgaref@uoc.gr">tgaref@uoc.gr</a> / <a href="mailto:tgaref@gmail.com">tgaref@gmail.com</a></td></tr>
 
-</head>
-  
-  <body>
-    <h1>{{ title }}</h1>
-    {{ content | safe }}
-  </body>
-  <footer>
-    Date: {{ date }}
-  </footer>
-</html>
+      <tr><td><span class="section-subtitle">Address:&nbsp;</span></td>
+	<td> Department of Mathematics &amp; Applied Mathematics,</td></tr>
+      <tr><td> </td> <td>University of Crete, 70013 Heraklion, Geece </td></tr>
+
+      <tr><td><span class="section-subtitle">Office:&nbsp;</span></td><td> Γ216</td></tr>
+
+      <tr><td><span class="section-subtitle">Phone:&nbsp;</span></td> <td> (+30) 2810 393845</td></tr>
+    </table>
+  </div>
+</div>
+
+<div class="box">
+  <div class="section-title has-text-weight-medium"> <i id=icon class="fa fa-address-card"></i> Academic Positions </div>
+  <table>
+    <tr> <td><span class="section-subtitle">2019 - present:&nbsp;</span></td><td> Professor, Department of Mathematics and Applied Mathematics, University of Crete</td></tr>
+    <tr> <td><span class="section-subtitle">2013 - 2019:&nbsp;</span></td><td> Associate Professor, Department of Mathematics and Applied Mathematics, University of Crete</td></tr>
+    <tr> <td><span class="section-subtitle">2004 - 2013:&nbsp;</span></td><td> Assistant Professor, Department of Mathematics, University of Crete</td></tr>
+  </table>
+</div>
+
+<div class="box">
+  <div class="section-title  has-text-weight-medium"> <i id=icon class="fa fa-graduation-cap"></i> Education </div>
+  <table>
+    <tr> <td><span class="section-subtitle">1997 - 2000:&nbsp;</span></td><td>Ph.D. Department of Computer Science, University of Toronto</td></tr>
+    <tr> <td><span class="section-subtitle">1995 - 1997:&nbsp;</span></td><td>M.Sc., Department of Computer Science, University of Toronto</td></tr>
+    <tr> <td><span class="section-subtitle">1990 - 1995:&nbsp;</span></td><td>B.S., Department of Computer Science, University of Crete</td></tr>
+  </table>
+</div>
+{% endblock content %}

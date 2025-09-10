@@ -1,0 +1,9 @@
+<div class="box calendar-entry">
+  <div x-data="{ open: false }">
+    <a @click="open = ! open"><strong> {{ date }}</strong></a>
+    <br><br>
+    <div x-show="open">
+	{{ text | markdown | safe }}
+    </div>
+  </div>
+</div>
