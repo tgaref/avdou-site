@@ -9,7 +9,8 @@ announcements: "/content/teaching/coding/announcements"
 ---
 
 ### Ημερολογιο μαθηματος
-$\newcommand{\wt}{\mathrm{wt}} \newcommand{\an}[1]{\langle #1 \rangle}$
+
+\newcommand{\wt}{\mathrm{wt}} \newcommand{\an}[1]{\langle #1 \rangle}
 
 [calitem date="Εβδομάδα 1: 23/9/2024 - 29/9/2024"]
 Ένας _κώδικας_ μήκους $n$ πάνω από ένα αλφάβητο $\Sigma$ με $q$ σύμβολα
