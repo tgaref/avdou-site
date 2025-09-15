@@ -9,39 +9,29 @@
   <link rel="stylesheet" href="/css/default.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/slideout/1.0.1/slideout.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-  <script type="text/javascript">
-    MathJax = {
-	tex: {
-	    inlineMath: [["\\(", "\\)"]],
-	    displayMath: [["\\[", "\\]"]]
-	}
-    };
-  </script>
-  
-  <script type="text/javascript" id="MathJax-script" async
-	  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
-  </script>
 
-  <style>
-    .math.inline, .math.display {
-	visibility: hidden;
-    }
-  </style>
+  <!-- KaTeX CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 
+  <!-- KaTeX core JS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+
+  <!-- Auto-render extension -->
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Configure auto-render -->
   <script>
-    window.MathJax = {
-	options: {
-	    skipHtmlTags: ["script","noscript","style","textarea","pre","code"]
-	},
-	startup: {
-	    pageReady: () => {
-		document.querySelectorAll(".math.inline, .math.display").forEach(el => {
-		    el.style.visibility = "visible";
-		});
-		return MathJax.startup.defaultPageReady();
-	    }
-	}
-    };
+    document.addEventListener("DOMContentLoaded", function() {
+	renderMathInElement(document.body, {
+	    delimiters: [
+		{left: "$$", right: "$$", display: true},     // block math (raw markdown)
+		{left: "\\[", right: "\\]", display: true},   // block math (pandoc output)
+		{left: "$", right: "$", display: false},      // inline math (raw markdown)
+		{left: "\\(", right: "\\)", display: false}   // inline math (pandoc output)
+	    ],
+	    throwOnError: false   // optional: don't break page on error
+	});
+    });
   </script>
 
 
@@ -75,6 +65,7 @@
     <div class="content has-text-centered">
       <p>
 	<i class="fa fa-copyright"></i> Theodoulos Garefalakis. Site built with <a href="https://www.getzola.org/">Avdou</a> and <a href="https://bulma.io/">Bulma</a>.
+	Last update: {{ time }}.
       </p>
     </div>
   </footer>

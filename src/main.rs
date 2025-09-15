@@ -13,6 +13,10 @@ fn main() -> Result<()> {
     let site_dir = "/home/tgaref/www/avdou-site";
     let site_public_subdir = "public";
 
+    if !Path::new(site_public_subdir).exists() {
+        println!("Directory does not exist. Creating: {}", site_public_subdir);
+        fs::create_dir_all(site_public_subdir)?; // create all parent directories if needed
+    }
     let public = Path::new(site_public_subdir).canonicalize().unwrap();
     let public_dir = public.to_str().unwrap();
 
