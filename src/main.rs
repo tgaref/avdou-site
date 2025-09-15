@@ -4,12 +4,65 @@ use avdou::{
 };
 use avdou_site::site_shortcodes;
 use chrono::prelude::*;
+use clap::{Arg, Command};
 use serde_yaml::Value;
+use std::fs;
+use std::path::Path;
 
 fn main() -> Result<()> {
+    let site_dir = "/home/tgaref/www/avdou-site";
+    let site_public_subdir = "public";
+
+    let public = Path::new(site_public_subdir).canonicalize().unwrap();
+    let public_dir = public.to_str().unwrap();
+
+    let cmd = Command::new("avdou_site")
+        .version("0.1.0")
+        .author("Theo Garefalakis")
+        .about("A simple static site generator")
+        .subcommand(Command::new("clean").about("Remove generated files"))
+        .subcommand(Command::new("build").about("Build the site into ./public"))
+        .subcommand(
+            Command::new("watch")
+                .about("Watch files and rebuild on change")
+                .arg(
+                    Arg::new("port")
+                        .short('p')
+                        .long("port")
+                        .help("Port to serve on")
+                        .value_parser(clap::value_parser!(u16))
+                        .default_value("8000"),
+                ),
+        )
+        .get_matches();
+
+    match cmd.subcommand() {
+        Some(("clean", _sub_m)) => {
+            println!("Cleaning...");
+            clean(public_dir)
+        }
+        Some(("build", _sub_m)) => {
+            println!("Building site...");
+            setup(site_dir, public_dir).unwrap().build()
+        }
+        Some(("watch", sub_m)) => {
+            let port: u16 = *sub_m.get_one::<u16>("port").unwrap();
+            println!("Watching and serving at http://localhost:{port}");
+            let mut site = setup(site_dir, public_dir).unwrap();
+            site.build()?;
+            site.serve(port, "public")
+        }
+        _ => {
+            println!("No subcommand was used, try --help");
+            Ok(())
+        }
+    }
+}
+
+fn setup(site_dir: &str, public_dir: &str) -> Result<Site> {
     let mut site = Site::new(
-        "/home/tgaref/www/avdou-site",
-        "/home/tgaref/www/avdou-site/public",
+        site_dir,   //"/home/tgaref/www/avdou-site",
+        public_dir, //"/home/tgaref/www/avdou-site/public",
     )?;
     let my_shortcodes = site_shortcodes();
     let local: DateTime<Local> = Local::now();
@@ -70,6 +123,22 @@ fn main() -> Result<()> {
                 .route("{path}/{filename}"),
         );
 
-    site.build()?;
-    site.serve(8000, "public")
+    Ok(site)
+}
+
+fn clean(path: &str) -> Result<()> {
+    let dir_path = Path::new(path);
+
+    // Attempt to remove the directory and its contents
+    if dir_path.exists() {
+        fs::remove_dir_all(dir_path)?;
+        println!(
+            "Directory '{}' and its contents removed successfully.",
+            dir_path.display()
+        );
+    } else {
+        println!("Directory '{}' does not exist.", dir_path.display());
+    }
+
+    Ok(())
 }

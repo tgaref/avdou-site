@@ -10,3 +10,4 @@ globber = "0.1"
 serde = { version = "1.0", features = ["derive"] }
 avdou = {path = "/home/tgaref/programming/rust/avdou"}
 chrono = "0.4"
+clap = { version = "4.5", features = ["derive"] }
