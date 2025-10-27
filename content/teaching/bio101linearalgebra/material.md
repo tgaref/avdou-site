@@ -1,14 +1,9 @@
 ---
 title: "ΒΙΟ-101.1 Εισαγωγή στα Μαθηματικά: Γραμμική Άλγεβρα"
 type: "material"
-info: "/content/teaching/bio101linearalgebra/info"
-calendar: "/content/teaching/bio101linearalgebra/calendar"
-material: "/content/teaching/bio101linearalgebra/material"
-assignments: "/content/teaching/bio101linearalgebra/assignments"
-announcements: "/content/teaching/bio101linearalgebra/announcements"
 ---
 
-### Προτεινομενα συγγραμματα
+### Προτεινόμενα συγγράμματα
 1. [*Μια εισαγωγή στην Γραμμική Άλγεβρα για τις θετικές επιστήμες*](https://repository.kallipos.gr/handle/11419/2329), Χαραλάμπους, Φωτιάδης
 2. [*Σημειώσεις Χ. Κουρουνιώτη*](http://users.math.uoc.gr/~chrisk/)
 3. Γραμμική Άλγεβρα και Εφαρμογές, G. Strang

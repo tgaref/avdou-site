@@ -1,14 +1,9 @@
 ---
 title: "Α31 Κρυπτογραφία"
 type: "info"
-info: "/content/teaching/cryptography/info"
-calendar: "/content/teaching/cryptography/calendar"
-material: "/content/teaching/cryptography/material"
-assignments: "/content/teaching/cryptography/assignments"
-announcements: "/content/teaching/cryptography/announcements"
 ---
 
-### Γενικες Πληροφοριες
+### Γενικές Πληροφορίες
 
 ###
 <table>
@@ -30,7 +25,7 @@ announcements: "/content/teaching/cryptography/announcements"
 </table>
 ###
 
-### Περιγραφη του μαθηματος
+### Περιγραφή του μαθήματος
 Στο μάθημα θα δούμε τα βασικά προβλήματα τα οποία επιχειρεί να λύσει η κρυπτογραφία, καθώς και 
 τις μεθόδους που έχουν αναπτυχθεί έως τώρα. Θα ασχοληθούμε τόσο με συμμετρική κρυπτγραφία όσο και
 με κρυπτογραφία δημόσιου κλειδιού. Θα εξετάσουμε τι σημαίνει ο όρος "ασφάλεια", ανάλογα με το 

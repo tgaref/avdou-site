@@ -1,14 +1,9 @@
 ---
 title: "ΒΙΟ-101.1 Εισαγωγή στα Μαθηματικά: Γραμμική Άλγεβρα"
 type: "info"
-info: "/content/teaching/bio101linearalgebra/info"
-calendar: "/content/teaching/bio101linearalgebra/calendar"
-material: "/content/teaching/bio101linearalgebra/material"
-assignments: "/content/teaching/bio101linearalgebra/assignments"
-announcements: "/content/teaching/bio101linearalgebra/announcements"
 ---
 
-### Γενικες Πληροφοριες
+### Γενικές Πληροφορίες
 
 ###
 <table>
@@ -32,6 +27,6 @@ announcements: "/content/teaching/bio101linearalgebra/announcements"
 ###
 
 
-### Περιγραφη του μαθηματος
+### Περιγραφή του μαθήματος
 Στο μάθημα θα δούμε βασικές έννοιες της Γραμμικής Άλγεβρας. Θα επικεντρωθούμε στους χώρους $\mathbb{R}^n$ και $\mathbb{C}^n$.
 Μπορείτε να βρείτε την ύλη του μαθήματος [εδώ](./syllabus.pdf).

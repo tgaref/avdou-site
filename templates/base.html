@@ -4,11 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="X-UA-Compatible" content="ie=edge">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css">
   <link rel="stylesheet" href="/css/default.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/slideout/1.0.1/slideout.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
   <script type="text/javascript">
     MathJax = {
 	tex: {
@@ -22,12 +23,10 @@
 	  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
   </script>
 
-  <style>
-    .math.inline, .math.display {
-	visibility: hidden;
-    }
-  </style>
-
+    <script type="text/javascript"
+          src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML">
+  </script>
+  
   <script>
     window.MathJax = {
 	options: {
@@ -35,7 +34,8 @@
 	},
 	startup: {
 	    pageReady: () => {
-		document.querySelectorAll(".math.inline, .math.display").forEach(el => {
+		// MathJax has finished typesetting
+		document.querySelectorAll(".math, .math.display").forEach(el => {
 		    el.style.visibility = "visible";
 		});
 		return MathJax.startup.defaultPageReady();
@@ -55,13 +55,20 @@
   <div class="container">
     <nav class="navbar is-transparent" role="navigation">
       <div class="navbar-brand">
-	<a href="/" class="navbar-item">Theodoulos Garefalakis</a>
+	<a href="{{prefix | safe}}/" class="navbar-item">TG</a>
       </div>
       <div class="navbar-menu">
+	<div class="navbar-start">
+	  <a class="navbar-item" href="https://orcid.org/0000-0002-3764-7874" title="ORCID" rel="external nofollow noopener" target="_blank"><i class="fa-brands fa-orcid"></i></a>
+	  <a class="navbar-item" href="https://www.researchgate.net/profile/Theodoulos-Garefalakis/" title="ResearchGate" rel="external nofollow noopener" target="_blank"><i class="fa-brands fa-researchgate"></i></a>
+	  <a class="navbar-item" href="https://scholar.google.com/citations?user=O5CqgoUAAAAJ&hl=en" title="Google Scholar" rel="external nofollow noopener" target="_blank"><i class="fa-brands fa-google-scholar"></i></a>	    
+	</div>
+
 	<div class="navbar-end">
-	  <a class="navbar-item" href="/content/teaching">Teaching</a>
-	  <a class="navbar-item" href="/content/research">Research</a>
-	  <a class="navbar-item" href="/content/activities/">Activities</a>
+	  <a class="navbar-item" href="{{prefix | safe}}/">Home</a>
+	  <a class="navbar-item" href="{{prefix | safe}}/content/teaching/">Teaching</a>
+	  <a class="navbar-item" href="{{prefix | safe }}/content/research/">Research</a>
+	  <a class="navbar-item" href="{{prefix | safe }}/content/activities/">Activities</a>
 	</div>
       </div>
     </nav>
@@ -74,7 +81,7 @@
   <footer class="footer">
     <div class="content has-text-centered">
       <p>
-	<i class="fa fa-copyright"></i> Theodoulos Garefalakis. Site built with <a href="https://www.getzola.org/">Avdou</a> and <a href="https://bulma.io/">Bulma</a>.
+	<i class="fa fa-copyright"></i> Theodoulos Garefalakis. Site built with <a href="https://github.com/tgaref/avdou-rs">avdou-rs</a> and <a href="https://bulma.io/">Bulma</a>. Last update: {{time}}.
       </p>
     </div>
   </footer>

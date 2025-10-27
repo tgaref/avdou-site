@@ -1,14 +1,9 @@
 ---
 title: "Α32 Κωδικοποίηση"
 type: "info"
-info: "/content/teaching/coding/info"
-calendar: "/content/teaching/coding/calendar"
-material: "/content/teaching/coding/material"
-assignments: "/content/teaching/coding/assignments"
-announcements: "/content/teaching/coding/announcements"
 ---
 
-### Γενικες Πληροφοριες
+### Γενικές Πληροφορίες
 
 ###
 <table>
@@ -31,7 +26,7 @@ announcements: "/content/teaching/coding/announcements"
 </table>
 ###
 
-### Περιγραφη του μαθηματος
+### Περιγραφή του μαθήματος
 Στο μάθημα θα μελετήσουμε κώδικες διόρθωσης λαθών (error correction codes).
 Θα δούμε τις βασικές τους παραμέτρους και φράγματα που ικανοποιούν. Θα δούμε
 κατασκευές γραμμικών κωδίκων και κάποιους γνωστούς κώδικες, όπως οι κώδικες Hamming,
