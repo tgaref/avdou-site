@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="block">
+  <h1 class="page-title">
+    {{ title }}
+  </h1>
+  <hr>
+</div>
+<div class="tabs is-toggle is-fullwidth course-tabs">
+  <ul>
+    <li class={% if type=="material" %} "active" {% else %} "inactive" {% endif %}>
+      <a href="../material/">
+        <span>Υλικο</span>
+      </a>
+    </li>
+    <li class={% if type=="notes" %} "active" {% else %} "inactive" {% endif %}>
+      <a href="../notes/">
+        <span>Σημειωσεις</span>
+      </a>
+    </li>
+    <li class={% if type=="assignments" %} "active" {% else %} "inactive" {% endif %}>
+      <a href="../assignments/">
+        <span>Εργασιες</span>
+      </a>
+    </li>
+    <li class={% if type=="biblio" %} "active" {% else %} "inactive" {% endif %}> 
+      <a href="../biblio/">
+        <span>Βιβλιογραφία</span>
+      </a>
+    </li>
+  </ul>
+</div>  
+
+<div class="block">
+  <div class="content">
+	{{ content | safe }}
+  </div>
+</div>
+
+{% endblock content %}    
